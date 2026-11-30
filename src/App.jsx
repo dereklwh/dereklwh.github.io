@@ -11,9 +11,10 @@ import GalleryPage from './pages/gallery-page.jsx';
 import NotFoundPage from './pages/not-found-page.jsx';
 import useTitle from './hooks/useTitle.js';
 
-// react-markdown and the tracker are only needed on their own routes
+// react-markdown, the tracker and the editor are only needed on their own routes
 const BlogPost = lazy(() => import('./pages/blog-post.jsx'));
 const BadmintonBudgetTracking = lazy(() => import('./pages/badminton-budget-tracking.jsx'));
+const WritePage = lazy(() => import('./pages/write-page.jsx'));
 
 function Home() {
   const { hash } = useLocation();
@@ -60,6 +61,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route path="bbt" element={<Suspense fallback={null}><BadmintonBudgetTracking /></Suspense>} />
+        <Route path="write" element={<Suspense fallback={null}><WritePage /></Suspense>} />
         <Route path="badminton-budget-tracking" element={<Navigate to="/bbt" replace />} />
       </Routes>
     </Router>

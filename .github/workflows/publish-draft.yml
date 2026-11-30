@@ -1,0 +1,54 @@
+name: Publish blog draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Draft slug (the draft/<slug> branch)
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish-draft
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: ${{ inputs.slug }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate slug
+        run: |
+          if ! [[ "$SLUG" =~ ^[a-z0-9-]+$ ]]; then
+            echo "Invalid slug: $SLUG" >&2
+            exit 1
+          fi
+
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Squash-merge draft into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "draft/$SLUG"
+          git merge --squash "origin/draft/$SLUG"
+          if git diff --cached --quiet; then
+            echo "Draft has no changes against main"
+          else
+            git commit -m "content(blog): publish $SLUG"
+            git push origin main
+          fi
+          git push origin --delete "draft/$SLUG"
+
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so start the deploy explicitly
+      - name: Deploy site
+        run: gh workflow run github-pages.yaml --ref main

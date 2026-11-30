@@ -59,23 +59,24 @@ export function formatDate(date) {
   });
 }
 
-const posts = Object.entries(files)
-  .map(([path, raw]) => {
-    const slug = path.split('/').pop().replace(/\.md$/, '');
-    const { data, content } = parseFrontmatter(raw);
-    const words = stripMarkdown(content).split(' ').length;
+export function toPost(slug, raw) {
+  const { data, content } = parseFrontmatter(raw);
+  const words = stripMarkdown(content).split(' ').length;
 
-    return {
-      slug,
-      title: data.title || slug.replace(/-/g, ' '),
-      date: data.date || '',
-      displayDate: data.date ? formatDate(data.date) : 'Undated',
-      tags: data.tags || [],
-      content,
-      excerpt: getExcerpt(content),
-      readingTime: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
-    };
-  })
+  return {
+    slug,
+    title: data.title || slug.replace(/-/g, ' '),
+    date: data.date || '',
+    displayDate: data.date ? formatDate(data.date) : 'Undated',
+    tags: data.tags || [],
+    content,
+    excerpt: getExcerpt(content),
+    readingTime: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+  };
+}
+
+const posts = Object.entries(files)
+  .map(([path, raw]) => toPost(path.split('/').pop().replace(/\.md$/, ''), raw))
   .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
 export default posts;
