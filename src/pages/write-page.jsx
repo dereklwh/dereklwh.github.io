@@ -18,7 +18,7 @@ import useTitle from '../hooks/useTitle.js';
 const TOKEN_KEY = 'blog-editor';
 const LOCAL_PREFIX = 'blog-editor:draft:';
 const NEW_KEY = 'new';
-const SLUG_PATTERN = /^[a-z0-9-]+$/;
+const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // Softened Turbo Vision palette: slate desktop, grey bars, sage selection, amber focus
 const fieldClass =
@@ -141,6 +141,9 @@ const slugify = (text) =>
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+
+// While typing, keep a trailing dash so "my-" can become "my-post"
+const slugifyTyping = (text) => slugify(`${text}x`).replace(/x$/, '');
 
 const emptyDoc = () => ({
   slug: '',
@@ -350,7 +353,7 @@ export default function WritePage() {
 
   const save = async () => {
     if (!doc.title.trim()) return fail(new Error('Add a title first'));
-    if (!SLUG_PATTERN.test(doc.slug)) return fail(new Error('Slug can only use a-z, 0-9 and dashes'));
+    if (!SLUG_PATTERN.test(doc.slug)) return fail(new Error('Slug can only use a-z, 0-9 and single dashes between words'));
     setStatus({ kind: 'working', message: 'Saving draft...' });
     try {
       const sha = await saveDraft(token, doc.slug, markdown, doc.sha);
@@ -541,7 +544,9 @@ export default function WritePage() {
                 id="post-slug"
                 value={doc.slug}
                 disabled={doc.onBranch || doc.sha !== null}
-                onChange={(e) => update({ slug: slugify(e.target.value), slugTouched: true })}
+                title={doc.onBranch || doc.sha !== null ? 'The slug is fixed once saved because it names the branch' : undefined}
+                onChange={(e) => update({ slug: slugifyTyping(e.target.value), slugTouched: true })}
+                onBlur={() => update({ slug: slugify(doc.slug) })}
                 className={fieldClass}
               />
               <label htmlFor="post-date">Date:</label>
