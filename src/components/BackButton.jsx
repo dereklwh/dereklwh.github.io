@@ -15,7 +15,7 @@ export default function BackButton({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${toneClasses} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border ps-3.5 pe-4 py-2 text-sm font-medium backdrop-blur-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${toneClasses} ${className}`}
     >
       <FaArrowLeft className="text-xs" aria-hidden="true" />
       <span>{label}</span>

@@ -26,7 +26,7 @@ function ExperienceItem({ experience }) {
         <img
           src={experience.logo}
           alt={`${experience.company} logo`}
-          className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white object-cover shadow-sm ring-1 ring-ink/10 md:h-14 md:w-14 dark:ring-fog/10"
+          className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white object-cover shadow-sm outline outline-1 -outline-offset-1 outline-black/10 md:h-14 md:w-14 dark:outline-white/10"
         />
         <div>
           <p className="font-medium">{experience.company}</p>

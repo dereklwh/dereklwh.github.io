@@ -82,7 +82,7 @@ export default function CommandMenu() {
           placeholder="Search pages, posts, projects..."
           className="w-full border-b border-ink/10 bg-transparent px-4 py-4 text-base outline-none placeholder:text-ink/40 dark:border-fog/10 dark:placeholder:text-fog/40"
         />
-        <Command.List className="max-h-[50vh] overflow-y-auto p-2">
+        <Command.List className="max-h-[50vh] overflow-y-auto overscroll-contain p-2">
           <Command.Empty className="px-3 py-6 text-center text-sm text-ink/60 dark:text-fog/60">
             Nothing found.
           </Command.Empty>

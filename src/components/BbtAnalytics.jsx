@@ -309,7 +309,7 @@ function BreakdownChart({ rows, grouping, onGroupingChange }) {
         <h3 className="text-sm font-semibold uppercase tracking-wider text-[#92ACA0]">
           Where the money goes
         </h3>
-        <div className="flex rounded-lg border border-[#92ACA0]/30 p-0.5 text-xs">
+        <div className="flex rounded-[9px] border border-[#92ACA0]/30 p-0.5 text-xs">
           {GROUPINGS.map((g) => (
             <button
               key={g.id}

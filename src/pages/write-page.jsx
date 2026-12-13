@@ -86,7 +86,7 @@ function TagPicker({ id, value, onChange, className = '' }) {
       </button>
       {open && (
         <div className="absolute inset-x-0 top-full z-20 mt-1 border-2 border-[#7D889C] bg-[#232D45] p-1 shadow-[6px_6px_0_#141B2B]">
-          <ul className="max-h-60 overflow-auto">
+          <ul className="max-h-60 overflow-auto overscroll-contain">
             {options.map((tag) => {
               const checked = selected.includes(tag);
               return (

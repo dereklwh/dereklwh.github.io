@@ -135,8 +135,14 @@
 
 .prose :where(img) {
   border-radius: 0.75rem;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
   max-height: 28rem;
   margin-inline: auto;
+}
+
+.dark .prose :where(img) {
+  outline-color: oklch(1 0 0 / 0.1);
 }
 
 .prose :where(a) {

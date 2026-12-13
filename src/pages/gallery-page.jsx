@@ -67,7 +67,7 @@ function Lightbox({ index, onClose, onStep }) {
           layoutId={`photo-${photo.file}`}
           src={photo.full}
           alt={photo.alt}
-          className="max-h-[85vh] max-w-[92vw] cursor-grab select-none rounded-lg object-contain shadow-2xl active:cursor-grabbing"
+          className="max-h-[85vh] max-w-[92vw] cursor-grab select-none rounded-lg object-contain shadow-2xl outline outline-1 -outline-offset-1 outline-white/10 active:cursor-grabbing"
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.4}
@@ -152,7 +152,7 @@ const GalleryPage = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="group mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-xl bg-mist dark:bg-forest-raised"
+            className="group mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-xl bg-mist outline outline-1 -outline-offset-1 outline-black/10 dark:bg-forest-raised dark:outline-white/10"
             aria-label={`View photo: ${photo.alt}`}
           >
             <motion.img

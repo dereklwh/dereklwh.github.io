@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FaBars, FaTimes } from 'react-icons/fa';
-import { MdNightlight, MdLightMode } from 'react-icons/md';
+import { MdNightlight, MdLightMode, MdMenu, MdClose } from 'react-icons/md';
 import useTheme from '../hooks/useTheme.js';
 import { openCommandMenu } from '../lib/commandMenu.js';
 
@@ -114,7 +113,7 @@ export default function Nav() {
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
           >
-            {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+            {isOpen ? <MdClose size={20} /> : <MdMenu size={20} />}
           </button>
         </div>
       </div>
