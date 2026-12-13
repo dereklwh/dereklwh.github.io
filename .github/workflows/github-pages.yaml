@@ -4,6 +4,9 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+  # Daily rebuild keeps the Goodreads "currently reading" snapshot fresh
+  schedule:
+    - cron: '0 13 * * *'
 
 permissions:
   contents: read
@@ -28,6 +31,9 @@ jobs:
 
       - name: Install deps
         run: npm ci
+
+      - name: Refresh currently reading
+        run: node scripts/fetch-currently-reading.mjs
 
       - name: Build
         run: npm run build
