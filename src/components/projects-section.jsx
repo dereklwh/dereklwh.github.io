@@ -47,11 +47,12 @@ function FeaturedCard({ project, index }) {
   const flip = index % 2 === 1;
   return (
     <motion.article
+      id={project.slug}
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease }}
-      className="card group grid overflow-hidden md:grid-cols-2"
+      className="card group grid scroll-mt-24 overflow-hidden md:grid-cols-2"
     >
       <div className={`relative overflow-hidden bg-mist dark:bg-forest ${flip ? 'md:order-last' : ''}`}>
         <img

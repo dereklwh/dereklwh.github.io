@@ -1,21 +1,65 @@
 import { Link } from 'react-router-dom';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { FaBookOpen } from 'react-icons/fa';
 import heroImage from '../assets/derek-notion-face.png?w=800&format=webp';
+import corticoLogo from '../assets/cortico-logo.jpeg';
 import useCurrentlyReading from '../hooks/useCurrentlyReading.js';
 
 const headline = 'I build data-driven products for social impact.';
 
 const proofChips = [
-  '20k+ fan recaps generated',
-  'AI + full-stack builder',
-  'Data storytelling for social impact',
-  'Doomscrolls books',
+  { label: '20k+ fan recaps generated', to: '/#canucks-wrapped' },
+  { label: 'AI + full-stack product engineer' },
+  { label: 'Data storytelling for social impact' },
+  { label: 'Always building, learning and failing fast' },
+  { label: 'Book doomscroller', href: 'https://www.goodreads.com/user/show/182676242-derek' },
 ];
+
+// Badge that springs up above a `group/pop` link on hover or keyboard focus
+const popBadge =
+  'pointer-events-none absolute bottom-full left-1/2 mb-2 h-10 w-10 -translate-x-1/2 translate-y-2 -rotate-12 scale-50 rounded-xl opacity-0 shadow-lg transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/pop:translate-y-0 group-hover/pop:rotate-0 group-hover/pop:scale-100 group-hover/pop:opacity-100 group-focus-visible/pop:translate-y-0 group-focus-visible/pop:rotate-0 group-focus-visible/pop:scale-100 group-focus-visible/pop:opacity-100 motion-reduce:transition-opacity';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
+
+// One spring for position, scale and tilt: a light settle, no wobble
+const corticoLogoPop = {
+  rest: { opacity: 0, y: 8, scale: 0.85, rotate: 14, transition: { duration: 0.15, ease: 'easeOut' } },
+  hover: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { type: 'spring', stiffness: 380, damping: 20, opacity: { duration: 0.15 } },
+  },
+};
+
+function CorticoLink() {
+  return (
+    <motion.a
+      href="https://cortico.health/"
+      target="_blank"
+      rel="noopener noreferrer"
+      initial="rest"
+      animate="rest"
+      whileHover="hover"
+      whileFocus="hover"
+      className="relative font-medium text-ink underline decoration-sage/50 underline-offset-4 transition-colors hover:text-[#5B70FF] hover:decoration-[#5B70FF]/50 focus-visible:text-[#5B70FF] dark:text-fog dark:hover:text-[#8E9CFF] dark:hover:decoration-[#8E9CFF]/50 dark:focus-visible:text-[#8E9CFF]"
+    >
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-1/2 mb-2 block h-10 w-10 -translate-x-1/2">
+        <motion.img
+          src={corticoLogo}
+          alt=""
+          variants={corticoLogoPop}
+          className="relative block h-10 w-10 rounded-xl shadow-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+        />
+      </span>
+      Cortico Health
+    </motion.a>
+  );
+}
 
 export default function Hero() {
   const book = useCurrentlyReading();
@@ -63,16 +107,21 @@ export default function Hero() {
           </h1>
 
           <motion.p variants={fadeUp} className="mb-3 max-w-xl text-lg text-ink/80 dark:text-fog/80">
-            Studied business + computer science at{' '}
-            <a
-              href="https://www.sfu.ca/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-ink underline decoration-sage/50 underline-offset-4 transition-colors hover:text-[#A6192E] dark:text-fog"
-            >
-              Simon Fraser University
-            </a>
-            . Now a software developer at Cortico Health.
+            <span className="block">
+              Software developer at <CorticoLink />.
+            </span>
+            <span className="block">
+              Business + computer science at{' '}
+              <a
+                href="https://www.sfu.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline decoration-sage/50 underline-offset-4 transition-colors hover:text-[#A6192E] dark:text-fog"
+              >
+                Simon Fraser University
+              </a>
+              .
+            </span>
           </motion.p>
           <motion.p variants={fadeUp} className="mb-8 max-w-xl text-ink/60 dark:text-fog/60">
             Building full-stack apps with data at the core. Turning ideas into useful, human-centered products.
@@ -89,8 +138,29 @@ export default function Hero() {
 
           <motion.ul variants={fadeUp} className="mb-8 flex flex-wrap gap-2">
             {proofChips.map((chip) => (
-              <li key={chip} className="chip">
-                {chip}
+              <li key={chip.label} className="chip">
+                {chip.to ? (
+                  <Link
+                    to={chip.to}
+                    className="underline decoration-sage/50 underline-offset-4 transition-colors hover:text-sage-deep dark:hover:text-sage"
+                  >
+                    {chip.label}
+                  </Link>
+                ) : chip.href ? (
+                  <a
+                    href={chip.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/pop relative underline decoration-sage/50 underline-offset-4 transition-colors hover:text-sage-deep dark:hover:text-sage"
+                  >
+                    <span aria-hidden="true" className={`${popBadge} flex items-center justify-center bg-sage text-lg text-white dark:text-forest`}>
+                      <FaBookOpen />
+                    </span>
+                    {chip.label}
+                  </a>
+                ) : (
+                  chip.label
+                )}
               </li>
             ))}
           </motion.ul>
