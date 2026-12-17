@@ -6,7 +6,7 @@ import { BED, catPose, SIZE } from './catMotion.js';
 
 const CAT_PALETTE = {
   cat: '#686a70', catDark: '#54565b', catEar: '#a89f9d', catEye: '#c6d488', catNose: '#222326', whisker: '#e8ecef', catMouth: '#8d4f53',
-  fluff: '#eadcc4', fluffIn: '#f6eddd',
+  fluff: '#17606e', fluffIn: '#2a7f8c',
 };
 const L = 0.34;
 const REST = 0.17; // head height when asleep
