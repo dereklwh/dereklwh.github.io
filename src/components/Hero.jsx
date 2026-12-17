@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { FaBookOpen } from 'react-icons/fa';
-import heroImage from '../assets/derek-notion-face.png?w=800&format=webp';
 import corticoLogo from '../assets/cortico-logo.jpeg';
 import useCurrentlyReading from '../hooks/useCurrentlyReading.js';
+import HeroFigurine from './HeroFigurine.jsx';
 
 const headline = 'I build data-driven products for social impact.';
 
@@ -197,9 +197,7 @@ export default function Hero() {
           className="relative order-first flex justify-center md:order-last"
         >
           <div className="absolute inset-[10%] rounded-full bg-gradient-to-tr from-sage/50 via-mist to-sage/30 blur-3xl animate-spin-slow dark:via-forest-line" />
-          <div className="relative aspect-square w-56 rounded-full border border-ink/10 bg-white/60 p-6 shadow-xl backdrop-blur md:w-full md:max-w-sm dark:border-fog/10 dark:bg-fog/90">
-            <img src={heroImage} alt="Illustrated portrait of Derek Huang" className="h-full w-full object-contain" />
-          </div>
+          <HeroFigurine />
         </motion.div>
       </div>
     </section>
