@@ -1,7 +1,7 @@
 import { CanvasTexture, CircleGeometry, Mesh, MeshStandardMaterial, SRGBColorSpace } from 'three';
 
-const PLANKS = ['#5c3d28', '#513421', '#674630', '#4a2f1e', '#604029', '#563825'];
-const ROWS = 12;
+const PLANKS = ['#573a26', '#523623', '#5c3e29', '#553824'];
+const ROWS = 8;
 const SIZE = 1024;
 
 const random = (seed) => () => {
@@ -9,7 +9,7 @@ const random = (seed) => () => {
   return seed / 2147483647;
 };
 
-// Long dark oak boards with staggered joints, thin seams and fine flowing grain
+// Wide, quiet oak boards: close tones, soft seams and only a hint of grain
 function plankTexture() {
   const c = document.createElement('canvas');
   c.width = SIZE;
@@ -20,47 +20,29 @@ function plankTexture() {
   let last = -1;
   for (let row = 0; row < ROWS; row++) {
     const top = row * h;
-    let left = -rnd() * 520;
+    let left = -rnd() * 600;
     while (left < SIZE) {
-      const w = 430 + rnd() * 320;
+      const w = 620 + rnd() * 320;
       let tone = Math.floor(rnd() * PLANKS.length);
       if (tone === last) tone = (tone + 1) % PLANKS.length;
       last = tone;
-      x.save();
-      x.beginPath();
-      x.rect(left, top, w, h);
-      x.clip();
       x.fillStyle = PLANKS[tone];
       x.fillRect(left, top, w, h);
 
-      // Grain lines share one slow drift, and part around an arch on some boards
-      const phase = rnd() * 6;
-      const drift = 3 + rnd() * 5;
-      const arch = rnd() > 0.45 ? { at: w * (0.3 + rnd() * 0.4), wide: 90 + rnd() * 70, mid: h * (0.35 + rnd() * 0.3) } : null;
-      for (let g = 0; g < 17; g++) {
-        const base = (h * (g + 0.3 + rnd() * 0.5)) / 17;
-        x.strokeStyle = g % 4 === 3 ? 'rgba(176,124,84,0.2)' : `rgba(24,12,6,${0.2 + rnd() * 0.2})`;
-        x.lineWidth = 1.4 + rnd() * 1.6;
+      x.strokeStyle = 'rgba(30,16,8,0.1)';
+      x.lineWidth = 3;
+      for (let g = 1; g <= 3; g++) {
+        const y = top + (h * (g - 0.2 + rnd() * 0.4)) / 4;
+        const bow = (rnd() - 0.5) * 18;
         x.beginPath();
-        for (let k = 0; k <= 24; k++) {
-          const px = (w * k) / 24;
-          let py = base + Math.sin(px / 120 + phase + base * 0.02) * drift;
-          if (arch) {
-            const near = Math.exp(-(((px - arch.at) / arch.wide) ** 2));
-            py += Math.sign(base - arch.mid) * near * 15 * Math.exp(-Math.abs(base - arch.mid) / 26);
-          }
-          if (k) x.lineTo(left + px, top + py);
-          else x.moveTo(left + px, top + py);
-        }
+        x.moveTo(left, y);
+        x.quadraticCurveTo(left + w / 2, y + bow, left + w, y);
         x.stroke();
       }
 
-      x.fillStyle = 'rgba(226,176,132,0.12)';
-      x.fillRect(left, top + 3, w, 3);
-      x.fillStyle = '#24140b';
+      x.fillStyle = '#3d2718';
       x.fillRect(left, top, w, 3);
       x.fillRect(left, top, 3, h);
-      x.restore();
       left += w;
     }
   }
