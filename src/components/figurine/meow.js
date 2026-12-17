@@ -38,10 +38,16 @@ function playMeow(ctx, out, at, pitch = 1) {
 }
 
 let shared = null;
-export function meow() {
+// Browsers only allow sound that was unlocked during a tap, so call this from one
+export function unlockSound() {
   const Ctx = globalThis.AudioContext ?? globalThis.webkitAudioContext;
   if (!Ctx) return;
-  shared ??= new Ctx(); // made on a tap, which browsers require
+  shared ??= new Ctx();
   if (shared.state !== 'running') shared.resume?.()?.catch?.(() => {});
+}
+
+export function meow() {
+  unlockSound();
+  if (!shared) return;
   playMeow(shared, shared.destination, shared.currentTime + 0.02, 0.92 + Math.random() * 0.18);
 }

@@ -6,7 +6,7 @@ import { buildParts, HEAD_Y, paint } from './parts.js';
 import { createCat } from './cat.js';
 import { CAT, VIEW, watchCat } from './catMotion.js';
 import { woodFloor } from './floor.js';
-import { meow } from './meow.js';
+import { meow, unlockSound } from './meow.js';
 import { disposeTag, nametag } from './nametag.js';
 import { HUSH, mixPose, poseAt, T } from './motion.js';
 
@@ -239,6 +239,11 @@ export function createFigurine(canvas, { onLost } = {}) {
     if (Math.abs(facing) > 1.5 || !Number.isFinite(reach)) return ahead;
     return { x: Math.max(-1, Math.min(1, dx / reach - facing)), y: dy / reach };
   };
+  const callOut = () => {
+    if (meowT !== null) return;
+    meow();
+    meowT = 0;
+  };
   const tick = (now) => {
     frame = 0;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
@@ -260,6 +265,7 @@ export function createFigurine(canvas, { onLost } = {}) {
     if (catT !== null) {
       const before = catT;
       catT = Math.min(CAT.end, catT + dt);
+      if (before < CAT.meow && catT >= CAT.meow) callOut();
       // Shh, the cat is asleep. Skipped if he is already busy.
       if (before < CAT.shh && catT >= CAT.shh && hushT === null && waveT === null) hushT = 0;
     }
@@ -363,11 +369,8 @@ export function createFigurine(canvas, { onLost } = {}) {
   const onClick = (e) => {
     if (!swallowClick) {
       if (!tappedCat(e)) return;
-      if (meowT === null) {
-        meow();
-        meowT = 0;
-        wake();
-      }
+      callOut();
+      wake();
     }
     swallowClick = false;
     e.preventDefault();
@@ -454,6 +457,7 @@ export function createFigurine(canvas, { onLost } = {}) {
       wake();
     },
     cat() {
+      unlockSound();
       cat ??= createCat(stage, material);
       if (t < T.waveEnd || hushT !== null) interrupt();
       catT = 0;

@@ -21,7 +21,7 @@ const popBadge =
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
 // One spring for position, scale and tilt: a light settle, no wobble
@@ -85,8 +85,8 @@ export default function Hero() {
     >
       <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: spotlight }} />
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr]">
-        <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr] md:items-start lg:grid-cols-[1fr_24rem]">
+        <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.16 }}>
           <motion.p variants={fadeUp} className="eyebrow mb-5">
             Hello, I&apos;m Derek Huang
           </motion.p>
@@ -98,7 +98,7 @@ export default function Hero() {
                 className="inline-block"
                 initial={{ opacity: 0, y: '0.4em', filter: 'blur(6px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.6, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, delay: 0.2 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
               >
                 {word === 'impact.' ? <em className="text-sage">{word}</em> : word}
                 {' '}

@@ -1,6 +1,6 @@
 // Pure timeline for the cat visit: seconds in, positions and angles out. World units, before the turntable spins.
 export const VIEW = -0.6; // how far the base turns to show the bed
-export const CAT = { land: 0.5, enter: 1.1, circle: 3.5, settle: 8.1, asleep: 9.6, shh: 10.4, end: 17 };
+export const CAT = { land: 0.5, enter: 1.1, meow: 1.55, circle: 3.5, settle: 8.1, asleep: 9.6, shh: 10.4, end: 17 };
 
 const TAU = Math.PI * 2;
 const clamp = (n) => Math.min(1, Math.max(0, n));

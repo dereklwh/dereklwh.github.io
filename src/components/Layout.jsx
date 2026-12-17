@@ -22,7 +22,7 @@ export default function Layout() {
   return (
     <MotionConfig reducedMotion="user">
       <Nav />
-      <AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
+      <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
         <motion.main
           key={location.pathname}
           variants={pageVariants}
