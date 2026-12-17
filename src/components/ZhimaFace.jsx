@@ -6,7 +6,7 @@ export default function ZhimaFace({ className }) {
         fill="#686a70"
       />
       <path d="M14 11 L22 18 Q17 21 14 25 Z M50 11 L42 18 Q47 21 50 25 Z" fill="#a89f9d" strokeLinejoin="round" stroke="#a89f9d" strokeWidth="2" />
-      <g className="origin-[50%_58%] transition-transform duration-200 group-hover/cat:scale-y-110 group-active/cat:scale-y-[0.15]">
+      <g>
         <ellipse cx="21" cy="35" rx="6" ry="6.5" fill="#c6d488" />
         <ellipse cx="43" cy="35" rx="6" ry="6.5" fill="#c6d488" />
         <ellipse cx="21.5" cy="35" rx="3" ry="5" fill="#222326" />

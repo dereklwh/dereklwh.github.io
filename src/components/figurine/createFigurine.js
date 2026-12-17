@@ -2,11 +2,12 @@ import {
   BufferAttribute, CanvasTexture, CircleGeometry, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, PerspectiveCamera, Quaternion, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import { buildParts, HEAD_Y, paint } from './parts.js';
+import { buildParts, HEAD_Y, LEG, paint } from './parts.js';
+import { createBell } from './bell.js';
 import { createCat } from './cat.js';
 import { CAT, VIEW, watchCat } from './catMotion.js';
 import { woodFloor } from './floor.js';
-import { meow, unlockSound } from './meow.js';
+import { ding, meow } from './sound.js';
 import { disposeTag, nametag } from './nametag.js';
 import { HUSH, mixPose, poseAt, T } from './motion.js';
 
@@ -18,7 +19,18 @@ const PALETTE = {
 
 const HIP = 0.62;
 const MEOW = 0.75; // seconds
+const SPIN_IN = 1.4; // seconds the base turns before he sets off
+const spinIn = (t) => -Math.PI * 4 * Math.max(0, -t / SPIN_IN) ** 2.5;
+const REPLY = 0.3; // seconds from the bell to his meow once he is here
 const IDLE_BEFORE_GAZE = 2000; // milliseconds
+
+// Height of the lowest bit of a shoe, measured from the hip
+function soleHeight(leg, knee, ankle) {
+  const shin = leg + knee;
+  const pitch = shin + ankle;
+  const under = (z) => -LEG.sole * Math.cos(pitch) - z * Math.sin(pitch);
+  return -LEG.thigh * Math.cos(leg) - LEG.shin * Math.cos(shin) + Math.min(under(LEG.heel), under(LEG.toe));
+}
 
 // Two-bone reach that puts an upright finger in front of the mouth, in torso space
 function solveHush(from, foreLen) {
@@ -119,8 +131,10 @@ function buildRig() {
   const handR = joint(foreR, 0, anchors.wrist, 0, mesh('handR'));
   const point = joint(handR, 0, 0, 0, mesh('point'));
   const hush = solveHush(armR.position.clone(), -anchors.wrist);
-  const [legL, kneeL] = limb(body, [hip, 0, 0], -0.28, 'thighL', 'shinL');
-  const [legR, kneeR] = limb(body, [-hip, 0, 0], -0.28, 'thighR', 'shinR');
+  const [legL, kneeL] = limb(body, [hip, 0, 0], -LEG.thigh, 'thighL', 'shinL');
+  const [legR, kneeR] = limb(body, [-hip, 0, 0], -LEG.thigh, 'thighR', 'shinR');
+  const ankleL = joint(kneeL, 0, -LEG.shin, 0, mesh('shoeL'));
+  const ankleR = joint(kneeR, 0, -LEG.shin, 0, mesh('shoeR'));
 
   // Soft contact shadow faked with per-vertex alpha
   const disc = new CircleGeometry(0.62, 40).rotateX(-Math.PI / 2);
@@ -133,7 +147,11 @@ function buildRig() {
 
   // gaze: where he is looking, -1 to 1 each way
   const apply = (p, gaze = { x: 0, y: 0 }) => {
-    root.position.set(p.x, p.y, p.z);
+    // Feet stay nearly level, and the lower one always rests on the floor
+    ankleL.rotation.x = -(p.legL + p.kneeL) * 0.75;
+    ankleR.rotation.x = -(p.legR + p.kneeR) * 0.75;
+    const lowest = Math.min(soleHeight(p.legL, p.kneeL, ankleL.rotation.x), soleHeight(p.legR, p.kneeR, ankleR.rotation.x));
+    root.position.set(p.x, p.y - HIP - lowest, p.z);
     root.rotation.y = p.yaw;
     shadow.position.x = p.x;
     shadow.position.z = p.z;
@@ -176,7 +194,7 @@ function buildRig() {
   return { scene, stage, root, head, material, apply, dispose };
 }
 
-export function createFigurine(canvas, { onLost } = {}) {
+export function createFigurine(canvas, { onLost, onBellHover } = {}) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   const { scene, stage, root, head, material, apply, dispose: disposeRig } = buildRig();
   scene.add(new HemisphereLight('#ffffff', '#a9bdb5', 2.1));
@@ -188,18 +206,21 @@ export function createFigurine(canvas, { onLost } = {}) {
 
   const camera = new PerspectiveCamera(26, 1, 0.1, 30);
 
-  let t = 0;
+  let t = -SPIN_IN;
   let waveT = null;
   let hushT = null;
   let catT = null; // stays at CAT.end once the cat is asleep
   let cat = null;
+  const bell = createBell(stage);
+  let overBell = false;
   let meowT = null;
+  let replyT = null; // counts down to a meow
   let pointer = null; // last mouse position on the page
   let gaze = { x: 0, y: 0 };
   let idleSince = performance.now();
   let blend = null; // { from, k } while one action hands over to another
   let current = null;
-  let angle = 0;
+  let angle = spinIn(t);
   let velocity = 0; // radians per second, left over after a drag
   let drag = null;
   let homing = 0; // how quickly he turns back to the front, 0 when he is not
@@ -248,7 +269,9 @@ export function createFigurine(canvas, { onLost } = {}) {
     frame = 0;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
     last = now;
+    const spinning = t < 0;
     t = Math.min(T.idleEnd, t + dt);
+    if (spinning) angle = spinIn(t);
     if (waveT !== null) {
       waveT += dt / (T.waveEnd - T.waveStart);
       if (waveT >= 1) waveT = null;
@@ -269,6 +292,14 @@ export function createFigurine(canvas, { onLost } = {}) {
       // Shh, the cat is asleep. Skipped if he is already busy.
       if (before < CAT.shh && catT >= CAT.shh && hushT === null && waveT === null) hushT = 0;
     }
+    if (replyT !== null) {
+      replyT -= dt;
+      if (replyT <= 0) {
+        replyT = null;
+        callOut();
+      }
+    }
+    bell.tick(dt, t >= T.walkEnd);
     if (meowT !== null) {
       meowT += dt;
       if (meowT >= MEOW) meowT = null;
@@ -294,7 +325,7 @@ export function createFigurine(canvas, { onLost } = {}) {
     wake();
   };
   function wake() {
-    const busy = t < T.idleEnd || waveT !== null || hushT !== null || (catT !== null && catT < CAT.end) || meowT !== null || blend !== null || drag !== null || homing > 0 || velocity !== 0;
+    const busy = t < T.idleEnd || waveT !== null || hushT !== null || (catT !== null && catT < CAT.end) || meowT !== null || replyT !== null || bell.isMoving() || blend !== null || drag !== null || homing > 0 || velocity !== 0;
     const target = aim();
     const looking = target.x !== gaze.x || target.y !== gaze.y
       || (pointer && resting() && performance.now() - idleSince < IDLE_BEFORE_GAZE);
@@ -303,7 +334,7 @@ export function createFigurine(canvas, { onLost } = {}) {
   }
   // Cut the intro short and hand over to a new action, hopping to the front if he was mid-walk
   const interrupt = () => {
-    blend = { from: current, k: 0, hop: t < T.faceEnd ? 0.16 : 0 };
+    blend = { from: current, k: 0, hop: t < T.walkEnd ? 0.16 : 0 };
     t = Math.max(t, T.waveEnd);
     waveT = null;
     hushT = null;
@@ -319,6 +350,22 @@ export function createFigurine(canvas, { onLost } = {}) {
     homing = 10;
   };
 
+  const callCat = () => {
+    ding();
+    bell.ring();
+    if (catT !== null) {
+      if (catT > CAT.meow) replyT = REPLY;
+      wake();
+      return;
+    }
+    cat ??= createCat(stage, material);
+    if (t < T.waveEnd || hushT !== null) interrupt();
+    catT = 0;
+    velocity = 0;
+    homing = 3;
+    wake();
+  };
+
   // Drag to spin. A wrapping button gets the events, since some browsers hide them from its children.
   const host = canvas.closest('button') ?? canvas;
   const onDown = (e) => {
@@ -326,12 +373,14 @@ export function createFigurine(canvas, { onLost } = {}) {
     drag = { id: e.pointerId, x: e.clientX, start: e.clientX, at: e.timeStamp, moved: false };
     velocity = 0;
     homing = 0;
+    t = Math.max(0, t);
   };
   const onMove = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.moved) {
       if (Math.abs(e.clientX - drag.start) < 6) return;
       drag.moved = true;
+      leaveBell();
       drag.x = e.clientX;
       host.setPointerCapture(e.pointerId);
       host.style.cursor = 'grabbing';
@@ -356,31 +405,61 @@ export function createFigurine(canvas, { onLost } = {}) {
     if (swallowClick) setTimeout(() => { swallowClick = false; });
   };
   const ray = new Raycaster();
-  const tappedCat = (e) => {
-    if (catT === null || !cat.isHere() || !e.detail) return false; // detail is 0 for keyboard presses
+  const isOver = (target, e) => {
     const box = canvas.getBoundingClientRect();
     const at = new Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
     scene.updateMatrixWorld();
     camera.updateMatrixWorld();
     ray.setFromCamera(at, camera);
-    const [hit] = ray.intersectObject(cat.target);
+    const [hit] = ray.intersectObject(target);
     return Boolean(hit) && !ray.intersectObject(root).some((h) => !h.object.isSprite && h.distance < hit.distance);
   };
   const onClick = (e) => {
     if (!swallowClick) {
-      if (!tappedCat(e)) return;
-      callOut();
-      wake();
+      if (!e.detail) return; // 0 for keyboard presses
+      if (bell.isHere() && isOver(bell.target, e)) {
+        leaveBell();
+        callCat();
+      } else if (catT !== null && cat.isHere() && isOver(cat.target, e)) {
+        callOut();
+        wake();
+      } else return;
     }
     swallowClick = false;
     e.preventDefault();
     e.stopImmediatePropagation();
+  };
+  const leaveBell = () => {
+    if (!overBell) return;
+    overBell = false;
+    host.style.cursor = 'grab';
+    onBellHover?.(null);
+  };
+  const onHover = (e) => {
+    if (e.pointerType !== 'mouse' || drag) return;
+    if (!bell.isHere() || !isOver(bell.target, e)) {
+      leaveBell();
+      return;
+    }
+    if (overBell) return;
+    overBell = true;
+    host.style.cursor = 'pointer';
+    bell.ring(0.4);
+    wake();
+    const top = bell.target.getWorldPosition(new Vector3());
+    top.y += 0.26;
+    top.project(camera);
+    onBellHover?.({
+      x: canvas.offsetLeft + ((top.x + 1) / 2) * canvas.clientWidth,
+      y: canvas.offsetTop + ((1 - top.y) / 2) * canvas.clientHeight,
+    });
   };
   const onKey = (e) => {
     const way = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!way) return;
     e.preventDefault();
     homing = 0;
+    t = Math.max(0, t);
     velocity = way * 2.6;
     wake();
   };
@@ -399,6 +478,7 @@ export function createFigurine(canvas, { onLost } = {}) {
   const listeners = [
     ['pointerdown', onDown], ['pointermove', onMove], ['pointerup', onUp], ['pointercancel', onUp],
     ['click', onClick, true], ['keydown', onKey], ['dragstart', noNativeDrag],
+    ['pointermove', onHover], ['pointerleave', leaveBell],
   ];
   listeners.forEach(([type, fn, capture]) => host.addEventListener(type, fn, capture));
   if (host === canvas) canvas.tabIndex = 0;
@@ -456,16 +536,7 @@ export function createFigurine(canvas, { onLost } = {}) {
       hushT = 0;
       wake();
     },
-    cat() {
-      unlockSound();
-      cat ??= createCat(stage, material);
-      if (t < T.waveEnd || hushT !== null) interrupt();
-      catT = 0;
-      meowT = null;
-      velocity = 0;
-      homing = 3;
-      wake();
-    },
+    callCat,
     dispose() {
       sleep();
       listeners.forEach(([type, fn, capture]) => host.removeEventListener(type, fn, capture));
@@ -476,6 +547,7 @@ export function createFigurine(canvas, { onLost } = {}) {
       document.documentElement.removeEventListener('pointerleave', onPointerGone);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       cat?.dispose();
+      bell.dispose();
       disposeRig();
       renderer.dispose();
     },

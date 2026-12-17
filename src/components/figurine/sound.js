@@ -51,3 +51,21 @@ export function meow() {
   if (!shared) return;
   playMeow(shared, shared.destination, shared.currentTime + 0.02, 0.92 + Math.random() * 0.18);
 }
+
+// Desk bell: a few clear partials, the high ones dying away first
+export function ding() {
+  unlockSound();
+  if (!shared) return;
+  const at = shared.currentTime + 0.01;
+  for (const [freq, volume, length] of [[2093, 0.16, 1.1], [4210, 0.07, 0.6], [6340, 0.03, 0.3]]) {
+    const tone = shared.createOscillator();
+    const level = shared.createGain();
+    tone.frequency.value = freq;
+    level.gain.setValueAtTime(0, at);
+    level.gain.linearRampToValueAtTime(volume, at + 0.004);
+    level.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    tone.connect(level).connect(shared.destination);
+    tone.start(at);
+    tone.stop(at + length);
+  }
+}

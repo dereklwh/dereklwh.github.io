@@ -85,7 +85,7 @@ export default function Hero() {
     >
       <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: spotlight }} />
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr] md:items-start lg:grid-cols-[1fr_24rem]">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-6 pb-16 pt-10 md:gap-12 md:pt-16 md:grid-cols-[1.3fr_1fr] md:items-start lg:grid-cols-[1fr_24rem]">
         <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.16 }}>
           <motion.p variants={fadeUp} className="eyebrow mb-5">
             Hello, I&apos;m Derek Huang

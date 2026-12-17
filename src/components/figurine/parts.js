@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { ellipsoid, sculpt, smin } from './sculpt.js';
 
 export const HEAD_Y = 0.6; // head centre above the neck joint
+export const LEG = { thigh: 0.28, shin: 0.26, sole: 0.08, heel: -0.16, toe: 0.39 }; // joint spacing, then the shoe around the ankle
 
 // Each piece remembers its palette key so colours can be swapped without rebuilding
 export function merge(pieces) {
@@ -343,7 +344,7 @@ function figureParts() {
   face.push(ball(0.052, 'skinShade', [0, HEAD_Y - 0.19, 0.545], [0.9, 0.9, 1]));
   face.push(at(new CylinderGeometry(0.13, 0.15, 0.2, 20), 'skinShade', [0, 0.0, 0]));
 
-  const eye = (s) => ball(0.054, 'ink', [s * 0.2, 0, 0], [0.8, 1.2, 0.5], [0, s * 0.25, -0.12]);
+  const eye = (s) => ball(0.054, 'ink', [s * 0.2, 0, 0], [0.8, 1.2, 0.5], [0, s * 0.25, 0]);
   const profile = TORSO.map(([x, y]) => new Vector2(x, y));
   const torso = [
     at(new LatheGeometry(profile, 36), 'hoodie', [], [], [1, 1, 0.8]),
@@ -370,19 +371,19 @@ function figureParts() {
     ...[0, 1, 2].map((i) => pill(0.029, 0.05, 'skinShade', [0.045, -0.15 + i * 0.05, 0.085], [0, 0, Math.PI / 2])),
   ];
   const thigh = [at(new CylinderGeometry(0.19, 0.205, 0.32, 24), 'trousers', [0, -0.13, 0]), ball(0.2, 'trousers', [0, -0.27, 0], [1, 0.6, 1])];
-  const shin = (toe) => [
+  const shin = () => [
     at(new CylinderGeometry(0.2, 0.212, 0.15, 24), 'trousers', [0, -0.055, 0]),
     at(new CylinderGeometry(0.215, 0.215, 0.03, 24), 'trousersShade', [0, -0.13, 0]),
     at(new CylinderGeometry(0.08, 0.08, 0.12, 16), 'white', [0, -0.14, -0.02]),
-    ...shoe(toe),
   ];
+  const foot = (toe) => shoe(toe).map(({ geo, key }) => ({ geo: geo.translate(0, LEG.shin, 0), key }));
   return {
     head: face, hair: [mop()],
     eyes: [eye(-1), eye(1)], mouth: [ball(0.055, 'mouth', [0, 0, 0], [1.15, 0.5, 0.35])],
     torso, hips: [at(new CylinderGeometry(0.325, 0.33, 0.2, 28), 'trousers', [0, -0.03, 0], [], [1, 1, 0.78])],
     upperL: upper, upperR: [pill(0.125, 0.22, 'hoodie', [0, -0.13, 0])], foreL: sleeve(), foreR: sleeve(), handL: hand(1), handR: hand(-1), point,
     thighL: thigh, thighR: thigh.map(({ geo, key }) => ({ geo: geo.clone(), key })),
-    shinL: shin(1), shinR: shin(-1),
+    shinL: shin(), shinR: shin(), shoeL: foot(1), shoeR: foot(-1),
     anchors: { eyes: [0, HEAD_Y - 0.045, 0.528], mouth: [0, HEAD_Y - 0.345, 0.437], wrist: -0.2 },
   };
 }
