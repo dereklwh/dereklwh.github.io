@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { FaBookOpen } from 'react-icons/fa';
-import heroImage from '../assets/derek-notion-face.png?w=800&format=webp';
 import corticoLogo from '../assets/cortico-logo.jpeg';
 import useCurrentlyReading from '../hooks/useCurrentlyReading.js';
+import HeroFigurine from './HeroFigurine.jsx';
 
 const headline = 'I build data-driven products for social impact.';
+
+const words = headline.split(' ');
 
 const proofChips = [
   { label: '20k+ fan recaps generated', to: '/#canucks-wrapped' },
@@ -21,7 +23,47 @@ const popBadge =
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+};
+
+const fadeInWord = (i) => ({
+  initial: { opacity: 0, y: '0.4em', filter: 'blur(6px)' },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  transition: { duration: 0.9, delay: 0.2 + i * 0.12, ease: [0.22, 1, 0.36, 1] },
+});
+
+// "impact." falls into the headline, squashes on landing and knocks the other words
+const SLAM = { start: 1.3, fall: 0.28, settle: 0.4, from: 2.5, knock: 9 }; // seconds, scale, pixels
+const slamLength = SLAM.fall + SLAM.settle;
+const slamTiming = {
+  delay: SLAM.start,
+  duration: slamLength,
+  times: [0, SLAM.fall / slamLength, (SLAM.fall + 0.07) / slamLength, (SLAM.fall + 0.2) / slamLength, 1],
+  ease: [[0.6, 0, 1, 0.6], 'easeOut', 'easeInOut', 'easeOut'],
+};
+const slam = {
+  initial: { opacity: 0, scaleX: SLAM.from, scaleY: SLAM.from, filter: 'blur(6px)' },
+  animate: {
+    opacity: 1,
+    scaleX: [SLAM.from, 1, 1.07, 0.98, 1],
+    scaleY: [SLAM.from, 1, 0.84, 1.05, 1],
+    filter: 'blur(0px)',
+  },
+  transition: {
+    ...slamTiming,
+    opacity: { delay: SLAM.start, duration: 0.14 },
+    filter: { delay: SLAM.start, duration: SLAM.fall },
+  },
+  style: { originX: 0.5, originY: 0.85 },
+};
+// Nearer words are knocked further
+const jolt = (distance) => {
+  if (!distance) return {};
+  const push = SLAM.knock / distance;
+  return {
+    animate: { x: [0, -push, push * 0.25, 0], y: [0, -push * 0.7, push * 0.2, 0] },
+    transition: { delay: SLAM.start + SLAM.fall, duration: 0.42, times: [0, 0.2, 0.6, 1], ease: 'easeOut' },
+  };
 };
 
 // One spring for position, scale and tilt: a light settle, no wobble
@@ -85,23 +127,19 @@ export default function Hero() {
     >
       <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: spotlight }} />
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr]">
-        <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-6 pb-16 pt-10 md:gap-12 md:pt-16 md:grid-cols-[1.3fr_1fr] md:items-start lg:grid-cols-[1fr_24rem]">
+        <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.16 }}>
           <motion.p variants={fadeUp} className="eyebrow mb-5">
             Hello, I&apos;m Derek Huang
           </motion.p>
 
           <h1 className="mb-6 font-display text-5xl leading-[1.02] tracking-tight md:text-7xl">
-            {headline.split(' ').map((word, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ opacity: 0, y: '0.4em', filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.6, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {word === 'impact.' ? <em className="text-sage">{word}</em> : word}
-                {' '}
+            {words.map((word, i) => (
+              <motion.span key={i} className="inline-block" {...jolt(words.length - 1 - i)}>
+                <motion.span className="inline-block" {...(word === 'impact.' ? slam : fadeInWord(i))}>
+                  {word === 'impact.' ? <em className="text-sage">{word}</em> : word}
+                  {' '}
+                </motion.span>
               </motion.span>
             ))}
           </h1>
@@ -197,9 +235,7 @@ export default function Hero() {
           className="relative order-first flex justify-center md:order-last"
         >
           <div className="absolute inset-[10%] rounded-full bg-gradient-to-tr from-sage/50 via-mist to-sage/30 blur-3xl animate-spin-slow dark:via-forest-line" />
-          <div className="relative aspect-square w-56 rounded-full border border-ink/10 bg-white/60 p-6 shadow-xl backdrop-blur md:w-full md:max-w-sm dark:border-fog/10 dark:bg-fog/90">
-            <img src={heroImage} alt="Illustrated portrait of Derek Huang" className="h-full w-full object-contain" />
-          </div>
+          <HeroFigurine />
         </motion.div>
       </div>
     </section>
