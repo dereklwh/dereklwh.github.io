@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
-import { FaBookOpen } from 'react-icons/fa';
 import corticoLogo from '../assets/cortico-logo.jpeg';
 import useCurrentlyReading from '../hooks/useCurrentlyReading.js';
 import GrainyGradient from './GrainyGradient.jsx';
@@ -9,18 +8,6 @@ import HeroFigurine from './HeroFigurine.jsx';
 const headline = 'I build data-driven products for social impact.';
 
 const words = headline.split(' ');
-
-const proofChips = [
-  { label: '20k+ fan recaps generated', to: '/#canucks-wrapped' },
-  { label: 'AI + full-stack product engineer' },
-  { label: 'Data storytelling for social impact' },
-  { label: 'Always building, learning and failing fast' },
-  { label: 'Book doomscroller', href: 'https://www.goodreads.com/user/show/182676242-derek' },
-];
-
-// Badge that springs up above a `group/pop` link on hover or keyboard focus
-const popBadge =
-  'pointer-events-none absolute bottom-full left-1/2 mb-2 h-10 w-10 -translate-x-1/2 translate-y-2 -rotate-12 scale-50 rounded-xl opacity-0 shadow-lg transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/pop:translate-y-0 group-hover/pop:rotate-0 group-hover/pop:scale-100 group-hover/pop:opacity-100 group-focus-visible/pop:translate-y-0 group-focus-visible/pop:rotate-0 group-focus-visible/pop:scale-100 group-focus-visible/pop:opacity-100 motion-reduce:transition-opacity';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -152,7 +139,7 @@ export default function Hero() {
             ))}
           </h1>
 
-          <motion.p variants={fadeUp} className="mb-3 max-w-xl text-lg text-ink/90 dark:text-fog/80">
+          <motion.p variants={fadeUp} className="mb-8 max-w-xl text-lg text-ink/90 dark:text-fog/80">
             <span className="block">
               Software developer at <CorticoLink />.
             </span>
@@ -169,9 +156,6 @@ export default function Hero() {
               .
             </span>
           </motion.p>
-          <motion.p variants={fadeUp} className="mb-8 max-w-xl text-ink/90 dark:text-fog/70">
-            Building full-stack apps with data at the core. Turning ideas into useful, human-centered products.
-          </motion.p>
 
           <motion.div variants={fadeUp} className="mb-8 flex flex-wrap gap-3">
             <Link to="/#projects" className="btn-primary">
@@ -181,37 +165,6 @@ export default function Hero() {
               Read Blog
             </Link>
           </motion.div>
-
-          <motion.ul variants={fadeUp} className="mb-8 flex flex-wrap gap-2">
-            {proofChips.map((chip) => (
-              <li key={chip.label} className="chip">
-                {chip.to ? (
-                  <Link
-                    to={chip.to}
-                    className="underline decoration-sage/50 underline-offset-4 transition-colors after:absolute after:inset-0 after:rounded-full hover:text-sage-deep dark:hover:text-sage"
-                  >
-                    {chip.label}
-                  </Link>
-                ) : chip.href ? (
-                  <a
-                    href={chip.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/pop underline decoration-sage/50 underline-offset-4 transition-colors after:absolute after:inset-0 after:rounded-full hover:text-sage-deep dark:hover:text-sage"
-                  >
-                    <span className="relative">
-                      <span aria-hidden="true" className={`${popBadge} flex items-center justify-center bg-sage text-lg text-white dark:text-forest`}>
-                        <FaBookOpen />
-                      </span>
-                      {chip.label}
-                    </span>
-                  </a>
-                ) : (
-                  chip.label
-                )}
-              </li>
-            ))}
-          </motion.ul>
 
           <motion.dl variants={fadeUp} className="grid min-h-12 content-start gap-1.5 font-mono text-xs">
             <div className="flex items-center gap-3">
