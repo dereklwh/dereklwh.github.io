@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Hero from './components/Hero.jsx';
@@ -9,7 +9,9 @@ import ProjectsSection from './components/projects-section.jsx';
 import BlogPage from './pages/blog-page.jsx';
 import GalleryPage from './pages/gallery-page.jsx';
 import NotFoundPage from './pages/not-found-page.jsx';
+import TextPage from './pages/text-page.jsx';
 import useTitle from './hooks/useTitle.js';
+import { viewReady } from './lib/switchView.js';
 
 // react-markdown, the tracker and the editor are only needed on their own routes
 const BlogPost = lazy(() => import('./pages/blog-post.jsx'));
@@ -19,6 +21,7 @@ const WritePage = lazy(() => import('./pages/write-page.jsx'));
 function Home() {
   const { hash } = useLocation();
   useTitle();
+  useLayoutEffect(viewReady, []);
 
   // Scroll to #about / #experience / #projects, including when arriving from another page
   useEffect(() => {
@@ -62,6 +65,7 @@ function App() {
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
+        <Route path="text" element={<TextPage />} />
         <Route path="bbt" element={<Suspense fallback={null}><BadmintonBudgetTracking /></Suspense>} />
         <Route path="write" element={<Suspense fallback={null}><WritePage /></Suspense>} />
         <Route path="badminton-budget-tracking" element={<Navigate to="/bbt" replace />} />

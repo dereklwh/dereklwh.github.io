@@ -4,6 +4,7 @@ import corticoLogo from '../assets/cortico-logo.jpeg';
 import useCurrentlyReading from '../hooks/useCurrentlyReading.js';
 import GrainyGradient from './GrainyGradient.jsx';
 import HeroFigurine from './HeroFigurine.jsx';
+import ViewSwitchLink from './ViewSwitchLink.jsx';
 
 const headline = 'I build data-driven products for social impact.';
 
@@ -157,13 +158,16 @@ export default function Hero() {
             </span>
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mb-8 flex flex-wrap gap-3">
-            <Link to="/#projects" className="btn-primary">
+          <motion.div variants={fadeUp} className="mb-8 flex flex-wrap gap-2 sm:gap-3">
+            <Link to="/#projects" className="btn-primary max-sm:px-3 max-sm:text-[13px]">
               View Projects
             </Link>
-            <Link to="/blog" className="btn-ghost">
+            <Link to="/blog" className="btn-ghost max-sm:px-3 max-sm:text-[13px]">
               Read Blog
             </Link>
+            <ViewSwitchLink to="/text" className="btn-ghost max-sm:px-3 max-sm:text-[13px]">
+              Just the text
+            </ViewSwitchLink>
           </motion.div>
 
           <motion.dl variants={fadeUp} className="grid min-h-12 content-start gap-1.5 font-mono text-xs">

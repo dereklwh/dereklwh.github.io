@@ -62,7 +62,7 @@ export default function HeroFigurine() {
   };
 
   return (
-    <div className="relative aspect-square w-72 max-w-full rounded-full border border-ink/10 bg-white/60 p-6 shadow-xl backdrop-blur md:w-full md:max-w-sm dark:border-fog/10 dark:bg-fog/90">
+    <div data-shared="portrait" className="relative aspect-square w-72 max-w-full rounded-full border border-ink/10 bg-white/60 p-6 shadow-xl backdrop-blur md:w-full md:max-w-sm dark:border-fog/10 dark:bg-fog/90">
       <img
         src={heroImage}
         alt="Illustrated portrait of Derek Huang"

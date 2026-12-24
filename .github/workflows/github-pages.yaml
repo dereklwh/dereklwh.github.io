@@ -38,10 +38,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Keep CNAME and 404
+      - name: Keep CNAME, 404 and /text
         run: |
           cp CNAME dist/CNAME
           cp dist/index.html dist/404.html
+          cp dist/index.html dist/text.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

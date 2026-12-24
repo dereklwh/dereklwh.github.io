@@ -14,7 +14,7 @@ import jdanalytics from '../assets/projects/jdanalytics.png?w=1200&format=webp';
 import studytype from '../assets/projects/studytype.png?w=1200&format=webp';
 import customshell from '../assets/projects/customshell.png?w=1200&format=webp';
 
-// `featured` projects get the cards at the top of the section, which show `summary` instead of `desc`.
+// `featured` projects get the cards at the top of the section. Those cards and the /text page show `summary` instead of `desc`.
 // `impact` lines only restate numbers already in the description.
 const projects = [
   {
@@ -60,6 +60,7 @@ const projects = [
     src: customshell,
     name: 'Custom Shell',
     year: '2026',
+    summary: 'A Unix shell in C with background jobs and command history.',
     desc: 'Built a Unix shell in C using Linux system calls (fork, exec, waitpid, signal). Implemented process management, background execution, command history, internal commands, and SIGINT handling. Developed with CMake, ensuring robust error handling and zero memory leaks through proper resource management.',
     stack: ['C', 'Linux', 'CMake'],
     tags: ['systems'],
@@ -69,6 +70,7 @@ const projects = [
     src: studytype,
     name: 'StudyType',
     year: '2026',
+    summary: 'A typing game for studying, co-developed with Claude Code.',
     desc: 'An AI-enhanced typing game designed to improve studying efficiency through gamification. Co-developed using Claude Code to explore AI-assisted development workflows. Built with TypeScript and JavaScript.',
     url: 'https://github.com/dereklwh/study-type',
     stack: ['TypeScript', 'JavaScript'],
@@ -79,6 +81,7 @@ const projects = [
     src: socketProgramming,
     name: 'Socket Programming Projects',
     year: '2025',
+    summary: 'An HTTP proxy server and a reliable data transfer protocol in Python.',
     desc: 'Designed and implemented two protocols from scratch using sockets in Python: HTTP with a proxy server, and a Reliable Data Transfer (RDT) protocol with pipelining, Go-Back-N retransmission, flow control, and AIMD congestion control.',
     url: 'https://github.com/dereklwh/371-mp-web-socket',
     stack: ['Python', 'Sockets'],
@@ -89,6 +92,7 @@ const projects = [
     src: stormhacks,
     name: 'Pomi',
     year: '2025',
+    summary: 'A Pomodoro pet that watches your focus by camera, from StormHacks 2025.',
     desc: 'As a part of StormHacks 2025, developed Pomi, a Pomodoro Pet that uses computer vision to track your focus. Built using NextJS, SQLite3, Flask, and MediaPipe.',
     url: 'https://github.com/braydenmsue/cacheroyale-pomodoro',
     stack: ['Next.js', 'Flask', 'MediaPipe'],
@@ -99,6 +103,7 @@ const projects = [
     src: website,
     name: 'Personal Website',
     year: '2025',
+    summary: 'The full version of this very site.',
     desc: 'This website right here! CI/CD pipeline implemented for seamless updates.',
     url: 'https://github.com/dereklwh/dereklwh.github.io',
     stack: ['React', 'Vite', 'Tailwind'],
@@ -109,6 +114,7 @@ const projects = [
     src: adminPage,
     name: 'MOSAIC Admin Portal',
     year: '2025',
+    summary: 'Where MOSAIC edits the program data behind its chatbot.',
     desc: "Developed a content management portal enabling MOSAIC to edit and maintain program data referenced by the chatbot's Neo4j graph database. Built with React, TypeScript, and Flask, featuring user authentication and custom APIs for seamless updates.",
     stack: ['React', 'TypeScript', 'Flask'],
     tags: ['full-stack'],
@@ -118,6 +124,7 @@ const projects = [
     src: assistiveKeyboard,
     name: 'AI Assistive Keyboard',
     year: '2025',
+    summary: 'Eye tracking and speech recognition for people with communication disabilities.',
     desc: 'Developed an assistive keyboard aimed to help patients with communication disabilities. Uses an NLP interface that facilitates common language interactions, eye tracking, and speech recognition. Built using ReactJS, TailwindCSS, and Python.',
     url: 'https://github.com/sfu-cmpt340/2025_1_project_18?tab=readme-ov-file#project-overview',
     stack: ['React', 'Python', 'NLP'],
@@ -128,6 +135,7 @@ const projects = [
     src: nhlTravelAnalysis,
     name: 'NHL Travel Analysis',
     year: '2025',
+    summary: 'How travel affects NHL teams, from 10,000+ rows of schedule data.',
     desc: 'Built a modular Python data pipeline to process over 10,000 rows of NHL schedule and geospatial data to analyze team performance during travel. Produced findings in a report with visualizations.',
     url: 'https://github.com/dereklwh/nhl-travel-analysis/blob/main/project-report.pdf',
     stack: ['Python', 'pandas'],
@@ -138,6 +146,7 @@ const projects = [
     src: crosswatch,
     name: 'CrossWatch',
     year: '2024',
+    summary: 'A place to share movie watchlists, built at ProduHacks.',
     desc: 'A movie sharing platform that allows users to create and share watchlists. Built for the ProduHacks hackathon using the MERN stack, Material UI, and the MovieDB API.',
     url: 'https://github.com/jeffre-h/CrossWatch',
     stack: ['MongoDB', 'Express', 'React', 'Node'],
@@ -148,6 +157,7 @@ const projects = [
     src: fluentU,
     name: 'FluentU',
     year: '2023',
+    summary: 'A language learning app in Kotlin with quizzes and flashcards.',
     desc: 'An interactive language learning app with quizzes and customizable flashcards powered by Google Cloud Translation API. Developed in Kotlin.',
     url: 'https://github.com/dereklwh/FluentU',
     stack: ['Kotlin', 'Android'],
@@ -158,6 +168,7 @@ const projects = [
     src: dcc,
     name: 'Dead City Chronicles',
     year: '2023',
+    summary: 'A 2D maze game in Java with smart zombies.',
     desc: 'An engaging 2D maze game where players navigate through intricate mazes while avoiding smart zombies. Developed using Java and OOP principles. Unit tests implemented using JUnit.',
     url: 'https://github.com/dereklwh/DeadCityChronicles',
     stack: ['Java', 'JUnit'],
@@ -168,6 +179,7 @@ const projects = [
     src: hospitalBot,
     name: 'Hospital Bot',
     year: '2022',
+    summary: 'Text it to find nearby hospitals and live wait times.',
     desc: 'SMS-based chatbot that recommends nearest hospitals to users based on their location. Live up-to-date hospital wait times are scraped using BeautifulSoup and Selenium. Developed using Python, Twilio, Google Maps API and deployed on Heroku.',
     url: 'https://github.com/jeffre-h/HospitalBot',
     stack: ['Python', 'Twilio', 'Selenium'],

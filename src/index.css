@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./text-view.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));

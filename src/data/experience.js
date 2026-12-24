@@ -12,6 +12,7 @@ const experiences = [
     location: 'Vancouver, BC',
     title: 'Software Developer',
     time: 'Jan 2026 - Present',
+    summary: 'Telehealth video, a phone dialer for clinicians, and automated referral faxes.',
     current: true,
     stack: ['WebRTC', 'React Native', 'Expo', 'Telnyx', 'Django', 'EMR', 'Product'],
     bullets: [
@@ -28,6 +29,7 @@ const experiences = [
     location: 'Burnaby, BC',
     title: 'Software Developer',
     time: 'Feb 2024 - Apr 2026',
+    summary: 'An AI chatbot and admin portal for MOSAIC.',
     stack: ['React', 'Flask', 'Neo4j', 'OpenAI', 'Docker'],
     bullets: [
       'Built an AI chatbot for MOSAIC (RAG + OpenAI) and a full-stack admin portal with React/Tailwind/Firebase',
@@ -41,10 +43,11 @@ const experiences = [
     location: 'Vancouver, BC',
     title: 'Coffee Engineer (Barista)',
     time: 'May 2025 - Mar 2026',
+    summary: 'Espresso drinks in a busy cafe.',
     stack: ['Espresso', 'Latte art', 'Hospitality'],
     bullets: [
-      'Craft espresso and non-espresso beverages in high-volume cafe service',
-      'Enhance customer experience through quality, speed, and hospitality',
+      'Crafted espresso and non-espresso beverages in high-volume cafe service',
+      'Enhanced customer experience through quality, speed, and hospitality',
     ],
   },
   {
@@ -53,6 +56,7 @@ const experiences = [
     location: 'Vancouver, BC',
     title: 'Data Analyst',
     time: 'Sep 2024 - Apr 2025',
+    summary: 'Survey automation, dashboards, and a lot of data requests.',
     stack: ['Python', 'pandas', 'SQL', 'Power BI', 'Data Visualization', 'Classification', 'Hugging Face', 'ETL Pipelines', 'Microsoft Fabric'],
     bullets: [
       'Automated post-game survey reporting (95% faster) and built an NLP pipeline with Hugging Face DistilBERT to classify 10,000+ fan survey responses',
@@ -67,6 +71,7 @@ const experiences = [
     location: 'Burnaby, BC',
     title: 'Business Analyst',
     time: 'Sep 2022 - Dec 2022',
+    summary: 'Salesforce testing, stakeholder training, and Power BI dashboards.',
     stack: ['Salesforce', 'Postman', 'Power BI'],
     bullets: [
       'Led Salesforce UAT using Postman and delivered stakeholder training',

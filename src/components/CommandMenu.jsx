@@ -6,6 +6,7 @@ import posts from '../lib/posts.js';
 import projects from '../data/projects.js';
 import { contacts, EMAIL } from '../data/contacts.js';
 import { OPEN_COMMAND_MENU } from '../lib/commandMenu.js';
+import { switchView } from '../lib/switchView.js';
 import useTheme from '../hooks/useTheme.js';
 
 const pages = [
@@ -129,6 +130,10 @@ export default function CommandMenu() {
           <Command.Group heading="Actions" className={groupClass}>
             <Command.Item className={itemClass} onSelect={run(toggleTheme)}>
               {isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            </Command.Item>
+            <Command.Item className={itemClass} onSelect={run(() => switchView(navigate, '/text'))}>
+              Just the text
+              <Hint>/text</Hint>
             </Command.Item>
             <Command.Item className={itemClass} onSelect={run(copyEmail)}>
               Copy email

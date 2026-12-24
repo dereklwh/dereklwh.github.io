@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useLocation, useOutlet } from 'react-router-dom';
 import Nav from './nav.jsx';
 import Footer from './footer.jsx';
 import CommandMenu from './CommandMenu.jsx';
+import { shouldSkipIntro } from '../lib/switchView.js';
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -14,6 +16,7 @@ export default function Layout() {
   const location = useLocation();
   // useOutlet freezes the outgoing page so it can animate out before the next one mounts
   const outlet = useOutlet();
+  const [skipIntro] = useState(shouldSkipIntro);
 
   const handleExitComplete = () => {
     if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -22,7 +25,7 @@ export default function Layout() {
   return (
     <MotionConfig reducedMotion="user">
       <Nav />
-      <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
+      <AnimatePresence mode="wait" initial={!skipIntro} onExitComplete={handleExitComplete}>
         <motion.main
           key={location.pathname}
           variants={pageVariants}

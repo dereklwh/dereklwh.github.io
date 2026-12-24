@@ -67,7 +67,7 @@ export default function Nav() {
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-6">
         <Link to="/" reloadDocument className="group flex items-center gap-2" onClick={() => setIsOpen(false)}>
-          <span className="font-display text-2xl leading-none">Derek Huang</span>
+          <span data-shared="name" className="font-display text-2xl leading-none">Derek Huang</span>
         </Link>
 
         <div className="ml-auto hidden items-center gap-1 md:flex">
