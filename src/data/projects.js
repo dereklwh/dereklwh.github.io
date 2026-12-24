@@ -25,8 +25,8 @@ const projects = [
     featured: true,
     impact: '140k+ records · 20k+ fans',
     summary: 'Built and led the data pipeline behind personalized season recaps for Canucks fans.',
-    desc: 'Built and led the data pipeline powering Canucks Wrapped. Processed 140k+ fan attendance records with Python and NHL API to generate personalized season recaps for 20k+ unique fans.',
-    stack: ['Python', 'NHL API'],
+    desc: 'Built and led the data pipeline powering Canucks Wrapped. Processed 140k+ fan attendance records with SQL, pandas, NumPy and the NHL API to generate personalized season recaps for 20k+ unique fans.',
+    stack: ['Python', 'SQL', 'pandas', 'NumPy', 'NHL API'],
     tags: ['data'],
   },
   {
