@@ -8,51 +8,51 @@ tags: sports
 
 ![Quinn Hughes](/blog/hughes.png)
 
-I enjoy good competition, both participating in it and witnessing it. There is something so captivating watching two sides give it their all to compete for the same goal. Something is bound to happen for both sides whether it is the pure elation of winning it all or devastating heartbreak of just falling short. And the tension that builds up throughout the competition is just so addicting as a spectator.
+I love good competition, whether I'm playing in it or just watching. There's something captivating about seeing two sides give everything they have for the same goal, knowing that by the end one side gets the high of winning it all and the other gets the heartbreak of coming up just short. The tension that builds along the way is what makes being a spectator so addicting.
 
-My 2025 has been filled with ups and downs both as a spectator, diehard fan, and a bandwagon fan. Storylines and moments such as the NHL 4 nations cup, MLB World Series, SGA's emergence, and league breaking trades have made 2025 a year to remember for sports (or forget... if you're a Canucks fan). I will be reflecting on the sports moments that have defined my year as a sports fan in 2025.
+My 2025 was full of ups and downs as a spectator, a diehard fan, and a bandwagon fan. Between the NHL 4 Nations Face-Off, the MLB World Series, SGA's emergence, and a couple of league-breaking trades, it was a year to remember for sports (or forget... if you're a Canucks fan). Here are the moments that defined 2025 for me.
 
-### 4 Nations Cup
+### 4 Nations Face-Off
 ![4 Nations Face-Off](/blog/4nations.jpg)
-What a tournament this was. Hockey fans have been deprived of best-on-best competition for almost a decade and this tournament featuring just 4 countries proved how entertaining international hockey can be. It was an amazing taster for the 2026 olympics in Milan, and I believe that nothing can beat the intensity and drama that is produced in these heavy tilts between the best hockey players in the world.
+What a tournament this was. Hockey fans have been deprived of best-on-best competition for almost a decade, and this tournament featuring just four countries proved how entertaining international hockey can be. It was an amazing taster for the 2026 Olympics in Milan, and I don't think anything beats the intensity and drama of these heavy tilts between the best players in the world.
 
-The Sweden and Canada game featured a dazzling goal between the three best Canadian players of 97, 87, and 29 [within the first minute of the tournament](https://youtu.be/ZHGCfC08mHg?si=xW93qUiYuLp-0l_f&t=22). This was the quickest return on investment imaginable for Canadian hockey fans who have waited years for these players to play together.
+The Sweden and Canada game featured a dazzling goal between Canada's three best players (97, 87, and 29) [within the first minute of the tournament](https://youtu.be/ZHGCfC08mHg?si=xW93qUiYuLp-0l_f&t=22). It was the quickest return on investment imaginable for Canadian hockey fans who waited years to see these guys play together.
 
-And of course the finals of the tournament was between USA and Canada, a rematch of the 2010 olympics where Sidney Crosby scored the [golden goal](https://www.youtube.com/watch?v=G7DeQbTzPE8) in GM place at the time. This time, we got another golden goal moment with Connor McDavid scoring an overtime winner after some heroic saves from Jordan Binnington to keep the Canadians alive. Watching and celebrating this with my coworkers at the Rogers Arena Sportsbar was a highlight of my internship with the Canucks.
+And of course the final was between USA and Canada, a rematch of the 2010 Olympics where Sidney Crosby scored the [golden goal](https://www.youtube.com/watch?v=G7DeQbTzPE8) at what was GM Place at the time. This time, we got another golden goal moment with Connor McDavid scoring an overtime winner after some heroic saves from Jordan Binnington to keep the Canadians alive. Watching and celebrating this with my coworkers at the Rogers Arena Sportsbar was a highlight of my internship with the Canucks.
 
 ### March Madness
-We did a bracket at work and while I didn't win, I discovered one of my favourite names in basketball: Derik Queen, aka Dairy Queen or Baby Jokic. I chose Maryland to win it all because of my Dairy Queen fandom but they ultimately fell short in the semi finals.
+We did a bracket at work and while I didn't win, I discovered one of my favourite names in basketball: Derik Queen, aka Dairy Queen or Baby Jokic. I chose Maryland to win it all because of my Dairy Queen fandom, though they ultimately fell short in the Sweet 16.
 
 ### League of Legends MSI 2025 in Vancouver
 ![MSI 2025 in Vancouver](/blog/msi.jpg)
-Yes, esports count as sport. Watching an international League of Legends tournament has always been on my bucket list and I had the opportunity to attend the mid-season invitational hosted in Vancouver. This tournament is the second most prestigious tournament in the e-sport behind Worlds, where the best teams around the world compete for the MSI cup. I had the opportunity to attend multiple series between Korea's 2 best teams GenG and T1 and between Korea's best versus China's best team.
+Yes, esports count as sports. Watching an international League of Legends event has always been on my bucket list, and I got to attend the Mid-Season Invitational right here in Vancouver. Behind Worlds, MSI is the most prestigious tournament in the game, bringing the best teams from around the world together for the cup. I caught multiple series live, including matchups between Korea's two best teams, Gen.G and T1, and between Korea's best and China's best.
 
 ### Canada's Team
 ![World Series](/blog/ws.png)
-The entire MLB playoffs run for the Blue Jays was a ride to remember and it was very reminiscent of the Toronto Raptors run of 2019 with Kawhi Leonard. Watching the series between them and the Yankees, Mariners, and eventually the Dodgers was the highlight of my fall 2025.
+The Blue Jays' playoff run was a ride to remember, and it felt a lot like the 2019 Toronto Raptors run with Kawhi Leonard. Watching their series against the Yankees, the Mariners, and eventually the Dodgers was the highlight of my fall.
 
-While I didn't watch any of the regular season games, I was aware of their regular season success, listening to Blue Jays radio every morning on my way up to school for my summer classes. Quickly, I realised that there was something brewing and I could not imagine it culminating into a game 7 where extra innings were needed to decide the World Series. This game was probably one of the most intense sports games I have watched in my life. There is something so unique about the interaction between the pitcher and the batter in such high stakes situations. I felt this indescribable intensity through every pitch of the game.
+I didn't watch a single regular season game, though I kept up with how well they were doing by listening to Blue Jays radio every morning on my way up to school for summer classes. It didn't take long to realise something special was brewing, even if I never imagined it ending in an extra-innings Game 7 of the World Series. That game was easily one of the most intense I've ever watched. There's something unique about the matchup between pitcher and batter in spots that big, and you could feel the tension on every single pitch.
 
-There were so many dramatic moments like the fly out by substitute player Pages to save the game, the IKF run to home plate which was a couple inches away from winning the game, and the lockdown performance by Yamamoto that was the cherry on top of his MVP performance in the 2025 playoffs. This playoff series really rejuvenated my interest in playoff baseball and I was able to appreciate the many little details of baseball that I never noticed before.
+There were so many dramatic moments, like the game-saving catch by substitute Andy Pages, IKF's dash to home plate coming up just a couple of inches short of winning it, and Yamamoto's lockdown performance to cap off his 2025 playoff MVP run. That series completely pulled me back into playoff baseball and made me appreciate all the little details of the game I used to miss.
 
 
 ### MLS Finals
-Admittedly, I am not the biggest soccer fan but I will tune in to FIFA world cup and anything that Canada's national team is involved in. The Vancouver Whitecaps were on a tear this season and were able to land one of the biggest signing of the MLS behind only the GOAT of sports arguably in Lionel Messi.
+Admittedly, I'm not the biggest soccer fan, though I'll always tune in for the FIFA World Cup and anything Canada's national team is playing in. The Vancouver Whitecaps were on a tear this season and landed one of the biggest signings in MLS history, behind only arguably the GOAT of sports, Lionel Messi.
 
-While I had no idea how the playoff format worked, I do know that the LAFC game will go down as one of the best games in club history. It was very fitting for the finals to be between Muller's Whitecaps and Messi's Inter Miami. Attending the watch party at BC place hours before my data communication and networking final exam, I was able to experience the electricity of the crowd when Ali Ahmed tied it up in the second half of the game. While the Whitecaps ultimately fell short, the game was one that the team could be proud of and build upon for the culture of the club.
+Even though I had no idea how the playoff format worked, I know that LAFC game will go down as one of the best in club history. It felt fitting for the final to come down to Müller's Whitecaps against Messi's Inter Miami. I went to the watch party at BC Place just hours before my data communication and networking final exam, and the crowd went electric when Ali Ahmed tied it up in the second half. Even though the Whitecaps came up short, it felt like a real turning point for the club.
 
 ### NBA
 ![NBA Finals](/blog/nba.jpg)
-SGA cementing himself as one of the greatest canadian basketball players ever. While the series was a lot closer than expected, the OKC Thunder ultimately got the job done, marking the start of a potential dynasty after a very swift rebuild with tonnes of first round draft picks. I was able to watch game 7 with my diehard SGA fan coworker at a basketball sports bar which was a fun experience. Sports is ultimately about community and spending time with friends to cheer on the same (or opposite) team.
+SGA cemented himself as one of the greatest Canadian basketball players ever. Even though the series was a lot closer than expected, the OKC Thunder got the job done, kicking off what could be a dynasty after a quick rebuild stocked with tonnes of first-round picks. I watched Game 7 at a basketball sports bar with a coworker who's a diehard SGA fan, which made the whole thing even more fun.
 
 
 ### The Trade That Shocked the Sports World (and the Quinn Hughes trade)
 ![Luka Doncic](/blog/doncic.jpeg)
-The Luka Doncic trade is going to go down as the worst trade in NBA history. Trading the face of the league for absolutely no reason is neither a good way to run a team or gain the approval of your fans. Especially after just coming off of an NBA finals run, this trade hit everyone that paid any attention to the NBA like a truck.
+The Luka Doncic trade is going to go down as the worst trade in NBA history. Trading away the face of the league for no good reason is not how you run a team or keep your fans on your side. Coming right off an NBA Finals run, the news hit anyone paying attention to the NBA like a truck.
 
-The Mavericks didn't even make the playoffs after this trade, losing out in the play in rounds. However, through a divine intervention, Nico Harrison's Mavericks were gifted a lottery win for the first overall pick with a 1.8% chance of winning (hmmm, something smells fishy...). 
+The Mavericks didn't even make the playoffs after the deal, dropping out in the play-in. Then, through some kind of divine intervention, Nico Harrison's Mavericks won the lottery for the first overall pick with a 1.8% chance (hmmm, something smells fishy...).
 
-Fast forward to December 12th, 4:30PM, and the cornerstone player of my childhood team Vancouver Canucks, Quinn Hughes gets shipped out to Minnesota after a wildly disappointing start to the regular season. While the writing was on the wall for a couple of months, it didn't take the shock away for the next week to come.
+Fast forward to December 12th at 4:30 PM, and the cornerstone of my childhood team, the Vancouver Canucks, gets shipped out to Minnesota after a brutal start to the season. Even though the writing had been on the wall for a couple of months, losing Quinn Hughes still left me in shock for the rest of the week.
 
 ## Looking Forward
 - 2026 Olympics in Milan
@@ -61,6 +61,6 @@ Fast forward to December 12th, 4:30PM, and the cornerstone player of my childhoo
 
 
 ## Conclusions
-Being a sports fan means accepting uncertainty. It means investing emotionally with no guarantees, knowing that heartbreak is just as likely as triumph, but choosing to care anyway. As a Canucks fan, that kind of optimism might be borderline delusional for me, but it’s also what keeps the experience meaningful. The belief that next year **could be different** is part of the ritual.
+Being a sports fan mostly means getting emotionally invested with zero guarantees. As a Canucks fan, convincing myself that next year **could be different** is probably borderline delusional, yet somehow it's also what keeps me coming back.
 
-Looking back at 2025, it was filled with epic and heartbreaking moments. But at the end of the day, it is just a medium of entertainment for me and I don't need to take the results too seriously. The most important aspect of sports is really the sense of community and building moments and memories with the people around me. That is what makes being a sports fan really worth it.
+Looking back, 2025 had plenty of both highs and heartbreaks. At the end of the day, though, sports are still just entertainment, and I try not to take the results too seriously. What actually sticks with me isn't the final score, it's watching big moments with friends, coworkers, and a loud room full of strangers. That sense of community is what makes all the stress worth it.
