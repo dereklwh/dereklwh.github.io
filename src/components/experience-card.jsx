@@ -44,7 +44,7 @@ function ExperienceItem({ experience }) {
           )}
         </div>
         <div className="mb-3 space-y-1 font-mono text-xs">
-          <p className="text-ink/60 dark:text-fog/60">{experience.time}</p>
+          <p className="text-ink/85 dark:text-fog/70">{experience.time}</p>
           {experience.previous && (
             <p className="text-ink/50 dark:text-fog/50">
               Previously {experience.previous.title}, {experience.previous.time}
@@ -61,7 +61,7 @@ function ExperienceItem({ experience }) {
         </ul>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {experience.stack.map((tech) => (
-            <li key={tech} className="rounded-md border border-ink/10 px-2 py-0.5 font-mono text-[11px] text-ink/70 dark:border-fog/10 dark:text-fog/70">
+            <li key={tech} className="rounded-md border border-ink/10 px-2 py-0.5 font-mono text-[11px] text-ink/85 dark:border-fog/10 dark:text-fog/70">
               {tech}
             </li>
           ))}

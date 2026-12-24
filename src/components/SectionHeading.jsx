@@ -13,7 +13,7 @@ export default function SectionHeading({ index, eyebrow, title, children }) {
         {index} / {eyebrow}
       </p>
       <h2 className="font-display text-5xl leading-none md:text-6xl">{title}</h2>
-      {children && <p className="mt-4 max-w-xl text-ink/70 dark:text-fog/70">{children}</p>}
+      {children && <p className="mt-4 max-w-xl text-ink/85 dark:text-fog/70">{children}</p>}
     </motion.header>
   );
 }
