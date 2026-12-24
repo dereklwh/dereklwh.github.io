@@ -14,7 +14,7 @@ import jdanalytics from '../assets/projects/jdanalytics.png?w=1200&format=webp';
 import studytype from '../assets/projects/studytype.png?w=1200&format=webp';
 import customshell from '../assets/projects/customshell.png?w=1200&format=webp';
 
-// `featured` projects get the large cards at the top of the section.
+// `featured` projects get the cards at the top of the section, which show `summary` instead of `desc`.
 // `impact` lines only restate numbers already in the description.
 const projects = [
   {
@@ -24,6 +24,7 @@ const projects = [
     year: '2025',
     featured: true,
     impact: '140k+ records · 20k+ fans',
+    summary: 'Built and led the data pipeline behind personalized season recaps for Canucks fans.',
     desc: 'Built and led the data pipeline powering Canucks Wrapped. Processed 140k+ fan attendance records with Python and NHL API to generate personalized season recaps for 20k+ unique fans.',
     stack: ['Python', 'NHL API'],
     tags: ['data'],
@@ -35,7 +36,8 @@ const projects = [
     year: '2024',
     featured: true,
     impact: 'Top 4 · SFU CS Diversity Award',
-    desc: 'Developed an AI chatbot with SFU Blueprint for MOSAIC that improves accessibility for newcomers with real-time program guidance. Built with Flask, Neo4j, and OpenAI models, and recognized as a Top 4 finalist in the SFU CS Diversity Award.',
+    summary: 'A RAG chatbot built with SFU Blueprint that gives newcomers real-time program guidance.',
+    desc: 'Developed a RAG chatbot with SFU Blueprint for MOSAIC that improves accessibility for newcomers with real-time program guidance. Built with Flask, Neo4j, and OpenAI models, and recognized as a Top 4 finalist in the SFU CS Diversity Award.',
     stack: ['Flask', 'Neo4j', 'OpenAI'],
     tags: ['ai', 'full-stack'],
   },
@@ -46,7 +48,8 @@ const projects = [
     year: '2026',
     featured: true,
     status: 'In development',
-    impact: 'Daily automated data updates',
+    impact: 'NHL stats meet personal sports tracking',
+    summary: 'Merging my interests in sports: NHL stats first, with badminton tracking on the way.',
     desc: 'Developed a full-stack hockey analytics platform featuring elegant data visualizations and advanced statistical modeling. Implements automated daily cron jobs for real-time data updates. Built with ReactJS, TailwindCSS, Flask, and PostgreSQL.',
     url: 'https://github.com/dereklwh/jdanalytics',
     stack: ['React', 'Flask', 'PostgreSQL'],

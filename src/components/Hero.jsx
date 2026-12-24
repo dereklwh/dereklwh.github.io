@@ -3,6 +3,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-mot
 import { FaBookOpen } from 'react-icons/fa';
 import corticoLogo from '../assets/cortico-logo.jpeg';
 import useCurrentlyReading from '../hooks/useCurrentlyReading.js';
+import GrainyGradient from './GrainyGradient.jsx';
 import HeroFigurine from './HeroFigurine.jsx';
 
 const headline = 'I build data-driven products for social impact.';
@@ -125,9 +126,16 @@ export default function Hero() {
       onPointerMove={handlePointerMove}
       className="relative isolate flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden"
     >
-      <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: spotlight }} />
+      {/* Faded at both ends so the hero has no visible edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(transparent,black_15%,black_60%,transparent)]"
+      >
+        <GrainyGradient className="absolute inset-0 h-full w-full dark:opacity-40" />
+        <motion.div className="absolute inset-0" style={{ background: spotlight }} />
+      </div>
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-6 pb-16 pt-10 md:gap-12 md:pt-16 md:grid-cols-[1.3fr_1fr] md:items-start lg:grid-cols-[1fr_24rem]">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-6 pb-12 pt-4 md:gap-12 md:grid-cols-[1.3fr_1fr] md:pt-16 lg:grid-cols-[1fr_24rem]">
         <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.16 }}>
           <motion.p variants={fadeUp} className="eyebrow mb-5">
             Hello, I&apos;m Derek Huang
@@ -137,14 +145,14 @@ export default function Hero() {
             {words.map((word, i) => (
               <motion.span key={i} className="inline-block" {...jolt(words.length - 1 - i)}>
                 <motion.span className="inline-block" {...(word === 'impact.' ? slam : fadeInWord(i))}>
-                  {word === 'impact.' ? <em className="text-sage">{word}</em> : word}
+                  {word === 'impact.' ? <em className="text-sage-deep dark:text-sage">{word}</em> : word}
                   {' '}
                 </motion.span>
               </motion.span>
             ))}
           </h1>
 
-          <motion.p variants={fadeUp} className="mb-3 max-w-xl text-lg text-ink/80 dark:text-fog/80">
+          <motion.p variants={fadeUp} className="mb-3 max-w-xl text-lg text-ink/90 dark:text-fog/80">
             <span className="block">
               Software developer at <CorticoLink />.
             </span>
@@ -161,7 +169,7 @@ export default function Hero() {
               .
             </span>
           </motion.p>
-          <motion.p variants={fadeUp} className="mb-8 max-w-xl text-ink/60 dark:text-fog/60">
+          <motion.p variants={fadeUp} className="mb-8 max-w-xl text-ink/90 dark:text-fog/70">
             Building full-stack apps with data at the core. Turning ideas into useful, human-centered products.
           </motion.p>
 
@@ -180,7 +188,7 @@ export default function Hero() {
                 {chip.to ? (
                   <Link
                     to={chip.to}
-                    className="underline decoration-sage/50 underline-offset-4 transition-colors hover:text-sage-deep dark:hover:text-sage"
+                    className="underline decoration-sage/50 underline-offset-4 transition-colors after:absolute after:inset-0 after:rounded-full hover:text-sage-deep dark:hover:text-sage"
                   >
                     {chip.label}
                   </Link>
@@ -189,12 +197,14 @@ export default function Hero() {
                     href={chip.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/pop relative underline decoration-sage/50 underline-offset-4 transition-colors hover:text-sage-deep dark:hover:text-sage"
+                    className="group/pop underline decoration-sage/50 underline-offset-4 transition-colors after:absolute after:inset-0 after:rounded-full hover:text-sage-deep dark:hover:text-sage"
                   >
-                    <span aria-hidden="true" className={`${popBadge} flex items-center justify-center bg-sage text-lg text-white dark:text-forest`}>
-                      <FaBookOpen />
+                    <span className="relative">
+                      <span aria-hidden="true" className={`${popBadge} flex items-center justify-center bg-sage text-lg text-white dark:text-forest`}>
+                        <FaBookOpen />
+                      </span>
+                      {chip.label}
                     </span>
-                    {chip.label}
                   </a>
                 ) : (
                   chip.label
@@ -205,7 +215,7 @@ export default function Hero() {
 
           <motion.dl variants={fadeUp} className="grid min-h-12 content-start gap-1.5 font-mono text-xs">
             <div className="flex items-center gap-3">
-              <dt className="w-14 shrink-0 uppercase tracking-widest text-sage">Now</dt>
+              <dt className="w-14 shrink-0 uppercase tracking-widest text-sage-deep dark:text-sage">Now</dt>
               <dd className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-60 motion-reduce:hidden" />
@@ -216,7 +226,7 @@ export default function Hero() {
             </div>
             {book && (
               <div className="flex items-center gap-3 animate-fade-in">
-                <dt className="w-14 shrink-0 uppercase tracking-widest text-sage">Reading</dt>
+                <dt className="w-14 shrink-0 uppercase tracking-widest text-sage-deep dark:text-sage">Reading</dt>
                 <dd>
                   <a href={book.link} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                     {book.title}
@@ -234,7 +244,6 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative order-first flex justify-center md:order-last"
         >
-          <div className="absolute inset-[10%] rounded-full bg-gradient-to-tr from-sage/50 via-mist to-sage/30 blur-3xl animate-spin-slow dark:via-forest-line" />
           <HeroFigurine />
         </motion.div>
       </div>

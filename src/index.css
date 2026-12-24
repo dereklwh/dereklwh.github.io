@@ -5,7 +5,7 @@
 
 @theme {
   --color-sage: #92aca0;
-  --color-sage-deep: #6f8a84;
+  --color-sage-deep: #526c66;
   --color-ink: #3e5d58;
   --color-mist: #dde5ed;
   --color-paper: #f4f7f5;
@@ -19,7 +19,6 @@
   --font-display: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --animate-spin-slow: spin 14s linear infinite;
   --animate-fade-in: fade-in 0.5s ease-out both;
   --animate-swirl-out: swirl-out 0.8s cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
   --animate-swirl-in: swirl-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s backwards;
@@ -91,13 +90,13 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-sage;
+    @apply outline-2 outline-offset-2 outline-sage-deep dark:outline-sage;
   }
 }
 
 @layer components {
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-sage;
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-sage-deep dark:text-fog-muted;
   }
 
   .card {
@@ -105,7 +104,7 @@
   }
 
   .chip {
-    @apply rounded-full border border-sage/30 bg-white/70 px-3 py-1 text-xs dark:bg-forest-raised;
+    @apply relative rounded-full border border-sage/30 bg-white/70 px-3 py-1 text-xs dark:bg-forest-raised;
   }
 
   .tag {

@@ -31,18 +31,20 @@ function Home() {
     <>
       <Hero />
 
-      <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16 pt-12 md:pb-20">
         <SectionHeading index="01" eyebrow="About" title="About Me" />
         <AboutSection />
       </section>
 
-      <section id="experience" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+      <section id="experience" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 md:py-20">
         <SectionHeading index="02" eyebrow="Experience" title="Experience" />
         <ExperienceSection />
       </section>
 
-      <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-        <SectionHeading index="03" eyebrow="Projects" title="Projects" />
+      <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 md:py-20">
+        <SectionHeading index="03" eyebrow="Projects" title="Projects">
+          From hospital wait times by text to season recaps for 20k+ hockey fans. I like building things people can use.
+        </SectionHeading>
         <ProjectsSection />
       </section>
     </>
